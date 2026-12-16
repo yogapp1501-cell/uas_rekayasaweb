@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="760" viewBox="0 0 1180 760" role="img" aria-labelledby="title description">
+  <title id="title">ERD PerpusKu</title>
+  <desc id="description">Diagram relasi users, anggota, kategori, penerbit, buku, peminjaman, dan detail peminjaman.</desc>
+  <defs>
+    <style>
+      .box{fill:#fff;stroke:#0b8075;stroke-width:2;rx:12}.head{fill:#0b8075}.title{font:700 17px Arial;fill:#fff}.field{font:14px Arial;fill:#26364a}.key{font-weight:bold;fill:#08736b}.rel{stroke:#65758a;stroke-width:2;fill:none}.label{font:12px Arial;fill:#526174}
+    </style>
+  </defs>
+  <rect width="100%" height="100%" fill="#f5f7fa"/>
+  <g transform="translate(40 45)">
+    <rect class="box" width="230" height="190"/><path class="head" d="M12 0h206a12 12 0 0 1 12 12v32H0V12A12 12 0 0 1 12 0z"/><text class="title" x="18" y="28">users</text>
+    <text class="field key" x="18" y="72">PK id</text><text class="field" x="18" y="98">name, email (unique)</text><text class="field" x="18" y="124">password</text><text class="field" x="18" y="150">role</text><text class="field" x="18" y="176">timestamps</text>
+  </g>
+  <g transform="translate(40 360)">
+    <rect class="box" width="230" height="225"/><path class="head" d="M12 0h206a12 12 0 0 1 12 12v32H0V12A12 12 0 0 1 12 0z"/><text class="title" x="18" y="28">anggota</text>
+    <text class="field key" x="18" y="72">PK id</text><text class="field key" x="18" y="98">FK user_id (unique)</text><text class="field" x="18" y="124">nomor_anggota (unique)</text><text class="field" x="18" y="150">nama, email, telepon</text><text class="field" x="18" y="176">alamat</text><text class="field" x="18" y="202">tanggal_daftar</text>
+  </g>
+  <g transform="translate(360 45)">
+    <rect class="box" width="230" height="170"/><path class="head" d="M12 0h206a12 12 0 0 1 12 12v32H0V12A12 12 0 0 1 12 0z"/><text class="title" x="18" y="28">kategori</text>
+    <text class="field key" x="18" y="72">PK id</text><text class="field" x="18" y="98">nama (unique)</text><text class="field" x="18" y="124">deskripsi</text><text class="field" x="18" y="150">timestamps</text>
+  </g>
+  <g transform="translate(360 280)">
+    <rect class="box" width="230" height="190"/><path class="head" d="M12 0h206a12 12 0 0 1 12 12v32H0V12A12 12 0 0 1 12 0z"/><text class="title" x="18" y="28">buku</text>
+    <text class="field key" x="18" y="72">PK id</text><text class="field key" x="18" y="98">FK kategori_id</text><text class="field key" x="18" y="124">FK penerbit_id</text><text class="field" x="18" y="150">isbn, judul, penulis</text><text class="field" x="18" y="176">stok, sampul</text>
+  </g>
+  <g transform="translate(360 535)">
+    <rect class="box" width="230" height="170"/><path class="head" d="M12 0h206a12 12 0 0 1 12 12v32H0V12A12 12 0 0 1 12 0z"/><text class="title" x="18" y="28">penerbit</text>
+    <text class="field key" x="18" y="72">PK id</text><text class="field" x="18" y="98">nama, email</text><text class="field" x="18" y="124">telepon, alamat</text><text class="field" x="18" y="150">timestamps</text>
+  </g>
+  <g transform="translate(700 120)">
+    <rect class="box" width="230" height="190"/><path class="head" d="M12 0h206a12 12 0 0 1 12 12v32H0V12A12 12 0 0 1 12 0z"/><text class="title" x="18" y="28">peminjaman</text>
+    <text class="field key" x="18" y="72">PK id</text><text class="field key" x="18" y="98">FK anggota_id</text><text class="field key" x="18" y="124">FK user_id</text><text class="field" x="18" y="150">tanggal_pinjam, status</text><text class="field" x="18" y="176">catatan</text>
+  </g>
+  <g transform="translate(700 425)">
+    <rect class="box" width="250" height="220"/><path class="head" d="M12 0h226a12 12 0 0 1 12 12v32H0V12A12 12 0 0 1 12 0z"/><text class="title" x="18" y="28">detail_peminjaman</text>
+    <text class="field key" x="18" y="72">PK id</text><text class="field key" x="18" y="98">FK peminjaman_id</text><text class="field key" x="18" y="124">FK buku_id</text><text class="field" x="18" y="150">tanggal_jatuh_tempo</text><text class="field" x="18" y="176">tanggal_kembali</text><text class="field" x="18" y="202">denda</text>
+  </g>
+  <path class="rel" d="M155 235v125"/><text class="label" x="166" y="305">1 : 0..1</text>
+  <path class="rel" d="M270 448h60V375h30"/><text class="label" x="280" y="438">1 : N</text>
+  <path class="rel" d="M475 215v65"/><text class="label" x="486" y="255">1 : N</text>
+  <path class="rel" d="M475 470v65"/><text class="label" x="486" y="510">1 : N</text>
+  <path class="rel" d="M270 470h370V215h60"/><text class="label" x="610" y="235">1 : N</text>
+  <path class="rel" d="M270 150h390v25h40"/><text class="label" x="617" y="165">1 : N</text>
+  <path class="rel" d="M815 310v115"/><text class="label" x="826" y="375">1 : N</text>
+  <path class="rel" d="M590 375h65v160h45"/><text class="label" x="600" y="397">1 : N</text>
+</svg>
